@@ -864,20 +864,6 @@ export default function ExifEditor() {
             )}
           </form>
         </main>
-
-        {/* Footer below the card (Saweria-inspired) */}
-        <footer className="mt-6 px-1 flex flex-col sm:flex-row sm:items-start justify-between gap-3 text-xs text-[#1E1B2E]/75">
-          <div className="space-y-1">
-            <p>100% client-side — photos never leave your device</p>
-            <p className="text-[#1E1B2E]/55">
-              Saved as YYYYMMDDHHMMSS.jpg with EXIF intact
-            </p>
-          </div>
-          <div className="flex sm:flex-col sm:items-end gap-3 sm:gap-1 underline underline-offset-4 decoration-[#1E1B2E]/30">
-            <span>JPEG Lossless</span>
-            <span>Ready for Vercel</span>
-          </div>
-        </footer>
       </div>
     </div>
   );
