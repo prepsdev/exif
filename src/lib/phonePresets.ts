@@ -8,6 +8,8 @@ export interface PhonePreset {
   software: string;
   focalLength: string;
   fNumber: string;
+  exposureTime: string;
+  iso: string;
 }
 
 export const PHONE_PRESETS: PhonePreset[] = [
@@ -22,6 +24,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.2",
     focalLength: "6.76",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-16-pro",
@@ -33,6 +37,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.2",
     focalLength: "6.76",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-16",
@@ -44,6 +50,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.2",
     focalLength: "5.96",
     fNumber: "1.6",
+    exposureTime: "1/120",
+    iso: "80",
   },
   {
     id: "iphone-15-pro-max",
@@ -55,6 +63,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.1.1",
     focalLength: "6.76",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-15-pro",
@@ -66,6 +76,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.1.1",
     focalLength: "6.76",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-15",
@@ -77,6 +89,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "18.1",
     focalLength: "5.96",
     fNumber: "1.6",
+    exposureTime: "1/120",
+    iso: "80",
   },
   {
     id: "iphone-14-pro-max",
@@ -88,6 +102,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.7",
     focalLength: "6.86",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-14-pro",
@@ -99,6 +115,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.7",
     focalLength: "6.86",
     fNumber: "1.78",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-14",
@@ -110,6 +128,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.6.1",
     focalLength: "5.7",
     fNumber: "1.5",
+    exposureTime: "1/120",
+    iso: "80",
   },
   {
     id: "iphone-13-pro",
@@ -121,6 +141,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.6.1",
     focalLength: "5.7",
     fNumber: "1.5",
+    exposureTime: "1/120",
+    iso: "80",
   },
   {
     id: "iphone-13",
@@ -132,6 +154,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.5.1",
     focalLength: "5.1",
     fNumber: "1.6",
+    exposureTime: "1/120",
+    iso: "80",
   },
   {
     id: "iphone-12",
@@ -143,6 +167,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.5.1",
     focalLength: "4.2",
     fNumber: "1.6",
+    exposureTime: "1/120",
+    iso: "64",
   },
   {
     id: "iphone-11",
@@ -154,6 +180,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "17.4.1",
     focalLength: "4.25",
     fNumber: "1.8",
+    exposureTime: "1/120",
+    iso: "64",
   },
 
   // Samsung Galaxy
@@ -167,6 +195,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S938BXXU1AYB4",
     focalLength: "6.3",
     fNumber: "1.7",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-s24-ultra",
@@ -178,6 +208,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S928BXXS3AXK4",
     focalLength: "6.3",
     fNumber: "1.7",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-s24-plus",
@@ -189,6 +221,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S926BXXS3AXK4",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-s24",
@@ -200,6 +234,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S921BXXS3AXK4",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-s23-ultra",
@@ -211,6 +247,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S918BXXS6CXJ1",
     focalLength: "6.3",
     fNumber: "1.7",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-s23",
@@ -222,6 +260,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "S911BXXS6CXJ1",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "samsung-z-fold6",
@@ -233,6 +273,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "F956BXXS1AXJ4",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "64",
   },
   {
     id: "samsung-z-flip6",
@@ -244,6 +286,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "F741BXXS1AXJ4",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "64",
   },
   {
     id: "samsung-a55",
@@ -255,6 +299,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "A556EXXS5AXJ2",
     focalLength: "5.4",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "80",
   },
   {
     id: "samsung-a54",
@@ -266,6 +312,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "A546EXXS9CXI1",
     focalLength: "5.54",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "80",
   },
 
   // Google Pixel
@@ -279,6 +327,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HDR+ 1.0.690123456z",
     focalLength: "6.9",
     fNumber: "1.68",
+    exposureTime: "1/125",
+    iso: "50",
   },
   {
     id: "pixel-9",
@@ -290,6 +340,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HDR+ 1.0.690123456z",
     focalLength: "6.9",
     fNumber: "1.68",
+    exposureTime: "1/125",
+    iso: "50",
   },
   {
     id: "pixel-8-pro",
@@ -301,6 +353,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HDR+ 1.0.645123456z",
     focalLength: "6.9",
     fNumber: "1.68",
+    exposureTime: "1/125",
+    iso: "50",
   },
   {
     id: "pixel-8",
@@ -312,6 +366,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HDR+ 1.0.645123456z",
     focalLength: "6.9",
     fNumber: "1.68",
+    exposureTime: "1/125",
+    iso: "50",
   },
 
   // Xiaomi
@@ -325,6 +381,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HyperOS 1.0.12.0",
     focalLength: "8.7",
     fNumber: "1.63",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "xiaomi-14",
@@ -336,6 +394,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HyperOS 1.0.10.0",
     focalLength: "6.7",
     fNumber: "1.6",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "redmi-note-13-pro",
@@ -347,6 +407,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "HyperOS 1.0.6.0",
     focalLength: "6.14",
     fNumber: "1.65",
+    exposureTime: "1/100",
+    iso: "100",
   },
 
   // OPPO
@@ -360,6 +422,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "ColorOS 14.0",
     focalLength: "8.6",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "oppo-reno12-pro",
@@ -371,6 +435,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "ColorOS 14.1",
     focalLength: "5.59",
     fNumber: "1.8",
+    exposureTime: "1/100",
+    iso: "100",
   },
 
   // Vivo
@@ -384,6 +450,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "Funtouch OS 14",
     focalLength: "8.6",
     fNumber: "1.75",
+    exposureTime: "1/100",
+    iso: "50",
   },
   {
     id: "vivo-v30-pro",
@@ -395,6 +463,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "Funtouch OS 14",
     focalLength: "5.65",
     fNumber: "1.88",
+    exposureTime: "1/100",
+    iso: "100",
   },
 
   // OnePlus
@@ -408,6 +478,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "OxygenOS 14.0",
     focalLength: "6.06",
     fNumber: "1.6",
+    exposureTime: "1/100",
+    iso: "64",
   },
 
   // Nothing
@@ -421,6 +493,8 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "Nothing OS 2.6",
     focalLength: "5.59",
     fNumber: "1.88",
+    exposureTime: "1/100",
+    iso: "100",
   },
 
   // Asus
@@ -434,5 +508,7 @@ export const PHONE_PRESETS: PhonePreset[] = [
     software: "Android 14",
     focalLength: "5.59",
     fNumber: "1.9",
+    exposureTime: "1/100",
+    iso: "100",
   },
 ];

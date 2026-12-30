@@ -8,6 +8,8 @@ export interface ExifFormData {
   dateTimeOriginal: string;
   focalLength: string;
   fNumber: string;
+  exposureTime: string;
+  iso: string;
   latitude: string;
   longitude: string;
   altitude: string;
@@ -34,6 +36,8 @@ export const EMPTY_EXIF_FORM: ExifFormData = {
   dateTimeOriginal: "",
   focalLength: "",
   fNumber: "",
+  exposureTime: "",
+  iso: "",
   latitude: "",
   longitude: "",
   altitude: "",
@@ -71,6 +75,18 @@ function rationalToDecimalString(val: unknown, maxDecimals = 2): string {
   return formatDecimal(val[0] / val[1], maxDecimals);
 }
 
+function formatExposureTime(val: unknown): string {
+  if (!isRational(val)) return "";
+  const [num, den] = val;
+  if (num === 0) return "";
+  const seconds = num / den;
+  if (seconds < 1) {
+    const reciprocal = Math.round(den / num);
+    if (reciprocal > 0) return `1/${reciprocal}`;
+  }
+  return formatDecimal(seconds, 4);
+}
+
 function parsePositiveRational(input: string, scale = 100): Rational | null {
   const cleaned = input.trim();
   if (!cleaned) return null;
@@ -86,6 +102,29 @@ function parsePositiveRational(input: string, scale = 100): Rational | null {
   const num = Number(cleaned);
   if (!Number.isFinite(num) || num <= 0) return null;
   return [Math.round(num * scale), scale];
+}
+
+function parseExposureTime(input: string): Rational | null {
+  const cleaned = input.trim().replace(/s$/i, "");
+  if (!cleaned) return null;
+  if (cleaned.includes("/")) {
+    const [nStr, dStr] = cleaned.split("/");
+    const n = Number(nStr);
+    const d = Number(dStr);
+    if (Number.isFinite(n) && Number.isFinite(d) && n > 0 && d > 0) {
+      return [Math.round(n), Math.round(d)];
+    }
+    return null;
+  }
+  const num = Number(cleaned);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  if (num < 1) {
+    const den = Math.round(1 / num);
+    if (den > 0 && Math.abs(1 / den - num) < 0.0005) {
+      return [1, den];
+    }
+  }
+  return [Math.round(num * 10000), 10000];
 }
 
 export function exifDateToInputValue(exifDate: string): string {
@@ -235,6 +274,14 @@ export function readExifFromDataUrl(dataUrl: string): LoadedExifResult {
     readStringTag(exif[piexif.ExifIFD.DateTimeOriginal]) ||
     readStringTag(zeroth[piexif.ImageIFD.DateTime]);
 
+  const isoVal = exif[piexif.ExifIFD.ISOSpeedRatings];
+  const isoStr =
+    typeof isoVal === "number"
+      ? String(isoVal)
+      : Array.isArray(isoVal) && typeof isoVal[0] === "number"
+        ? String(isoVal[0])
+        : "";
+
   const formData: ExifFormData = {
     make: readStringTag(zeroth[piexif.ImageIFD.Make]),
     model: readStringTag(zeroth[piexif.ImageIFD.Model]),
@@ -243,6 +290,8 @@ export function readExifFromDataUrl(dataUrl: string): LoadedExifResult {
     dateTimeOriginal: exifDateToInputValue(rawDate),
     focalLength: rationalToDecimalString(exif[piexif.ExifIFD.FocalLength], 2),
     fNumber: rationalToDecimalString(exif[piexif.ExifIFD.FNumber], 2),
+    exposureTime: formatExposureTime(exif[piexif.ExifIFD.ExposureTime]),
+    iso: isoStr,
     latitude,
     longitude,
     altitude,
@@ -312,20 +361,30 @@ export function applyExifToDataUrl(
   setOrDelete(exif, piexif.ExifIFD.DateTimeDigitized, exifDate);
   setOrDelete(zeroth, piexif.ImageIFD.DateTime, exifDate);
 
-  if (formData.focalLength.trim()) {
-    setOrDelete(
-      exif,
-      piexif.ExifIFD.FocalLength,
-      parsePositiveRational(formData.focalLength, 100)
-    );
-  }
-  if (formData.fNumber.trim()) {
-    setOrDelete(
-      exif,
-      piexif.ExifIFD.FNumber,
-      parsePositiveRational(formData.fNumber, 100)
-    );
-  }
+  setOrDelete(
+    exif,
+    piexif.ExifIFD.FocalLength,
+    parsePositiveRational(formData.focalLength, 100)
+  );
+  setOrDelete(
+    exif,
+    piexif.ExifIFD.FNumber,
+    parsePositiveRational(formData.fNumber, 100)
+  );
+  setOrDelete(
+    exif,
+    piexif.ExifIFD.ExposureTime,
+    parseExposureTime(formData.exposureTime)
+  );
+
+  const isoNum = Number(formData.iso.trim());
+  setOrDelete(
+    exif,
+    piexif.ExifIFD.ISOSpeedRatings,
+    formData.iso.trim() && Number.isInteger(isoNum) && isoNum > 0 && isoNum <= 65535
+      ? isoNum
+      : null
+  );
 
   const latNum = Number(formData.latitude.trim());
   if (

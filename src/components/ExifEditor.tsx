@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Share,
   ShieldOff,
+  Sliders,
   Smartphone,
   Tag,
   Upload,
@@ -33,7 +34,7 @@ import {
 import type { PhonePreset } from "@/lib/phonePresets";
 import PhonePresetSelect from "@/components/PhonePresetSelect";
 
-type TabId = "phone" | "datetime" | "raw";
+type TabId = "phone" | "datetime" | "exposure" | "raw";
 
 interface LoadedPhoto {
   fileName: string;
@@ -54,6 +55,7 @@ const TABS: {
 }[] = [
   { id: "phone", label: "Phone & Camera", icon: Smartphone },
   { id: "datetime", label: "Date & GPS", icon: MapPin },
+  { id: "exposure", label: "Exposure", icon: Sliders },
   { id: "raw", label: "Raw", icon: Tag },
 ];
 
@@ -216,6 +218,8 @@ export default function ExifEditor() {
       software: preset.software,
       focalLength: preset.focalLength,
       fNumber: preset.fNumber,
+      exposureTime: preset.exposureTime,
+      iso: preset.iso,
       dateTimeOriginal: prev.dateTimeOriginal || getNowInputDateTime(),
     }));
   };
@@ -676,6 +680,72 @@ export default function ExifEditor() {
                           className="neo-input"
                         />
                       </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "exposure" && (
+                <div className="space-y-4">
+                  <p className="text-[11px] text-[#1E1B2E]/60">
+                    Auto-filled when you pick a phone model above — optional to
+                    edit manually.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                    <div>
+                      <label className="block text-xs font-medium text-[#1E1B2E] mb-1">
+                        Focal Length (mm):
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={formData.focalLength}
+                        onChange={(e) =>
+                          updateField("focalLength", e.target.value)
+                        }
+                        placeholder="e.g. 6.76"
+                        className="neo-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#1E1B2E] mb-1">
+                        Aperture (f-number):
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        value={formData.fNumber}
+                        onChange={(e) => updateField("fNumber", e.target.value)}
+                        placeholder="e.g. 1.78"
+                        className="neo-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#1E1B2E] mb-1">
+                        Shutter Speed (sec):
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.exposureTime}
+                        onChange={(e) =>
+                          updateField("exposureTime", e.target.value)
+                        }
+                        placeholder="e.g. 1/120"
+                        className="neo-input"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#1E1B2E] mb-1">
+                        ISO Speed:
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={formData.iso}
+                        onChange={(e) => updateField("iso", e.target.value)}
+                        placeholder="e.g. 64"
+                        className="neo-input"
+                      />
                     </div>
                   </div>
                 </div>
