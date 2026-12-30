@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --ink: #1e1b2e;
+  --paper: #faf7f2;
+  --card: #fffdf9;
+  --accent-coral: #ff8a65;
+  --accent-coral-hover: #ff7448;
+  --accent-indigo: #7c6bf0;
+  --accent-lavender: #f3eeff;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Saweria-inspired neobrutalist offset shadows */
+.neo-card {
+  background-color: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0px var(--ink);
+}
+
+.neo-btn {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0px var(--ink);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 150ms ease;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--ink);
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.neo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.neo-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(30, 27, 46, 0.28);
+  padding: 0.5rem 0.125rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.neo-input:focus {
+  border-bottom-color: var(--accent-indigo);
+}
+
+.neo-input::placeholder {
+  color: rgba(30, 27, 46, 0.35);
+}
